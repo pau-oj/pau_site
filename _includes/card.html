@@ -1,0 +1,11 @@
+{% assign w = include.w %}{% assign L = site.data.lines | where: "id", w.line | first %}
+<a class="card" href="{% if include.nolink %}#{% else %}{{ w.url | relative_url }}{% endif %}" style="--c:var(--{{ L.color | default: 'ink' }})" data-line="{{ w.line }}" data-media="{{ w.media | join: '|' }}" data-year="{{ w.year }}">
+  <div class="cover" data-seed="{{ w.title | escape }}">{% if w.cover and w.cover != "" %}<img src="{{ w.cover | relative_url }}" alt="" loading="lazy">{% endif %}</div>
+  <div class="label">
+    <h3>{{ w.title }}</h3>
+    {% if w.status and w.status != "" %}<div class="status">{{ w.status }}</div>{% endif %}
+    <div class="kv"><span>Year</span><b>{{ w.year }}</b>{% if w.role %}<span>Role</span><b>{{ w.role }}</b>{% endif %}</div>
+    <div>{{ w.summary }}</div>
+    <div>{% for m in w.media %}<span class="tag">{{ m }}</span>{% endfor %}</div>
+  </div>
+</a>

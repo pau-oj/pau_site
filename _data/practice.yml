@@ -1,0 +1,18 @@
+# Trabajo de diseño aplicado (clientes, empleos). Separado de la obra de investigación.
+- name: Aleph
+  when: 2026 – now
+  role: Visual & interaction designer
+  text: AI-driven learning products for underserved Colombian students, with the Ministry of Education and a Harvard Business School alliance.
+- name: Sintopía Lab
+  when: 2025
+  role: Co-founder and technology director
+  text: Interactive modules and creative technology for clients. Paused in 2026.
+- name: Data Science, Universidad de los Andes
+  when: 2025
+  role: Assistant designer
+  text: Visual material and prototypes that explain data concepts to incoming students.
+- name: This website
+  when: 2026
+  role: Design and code
+  text: A field archive where every work is a sample with its label. Jekyll, hand-written CSS and SVG.
+  url: https://github.com/pau-oj/pau_site

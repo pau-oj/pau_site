@@ -1,0 +1,58 @@
+# Cómo agregar y cambiar cosas en tu portafolio
+
+Todo se puede hacer desde la página de GitHub, sin instalar nada. Cada vez que guardas un cambio (commit) en la rama `main`, GitHub reconstruye el sitio solo, en uno o dos minutos: **https://pau-oj.github.io/pau_site/**
+
+## El mapa del sitio
+
+| Quieres cambiar… | Archivo |
+|---|---|
+| Una obra (texto, fotos, rol, video) | `_projects/nombre-de-la-obra.md` |
+| Una nota del Lab | `_lab/nombre.md` |
+| Tu CV, publicaciones, charlas, exposiciones | `_data/cv.yml` |
+| Trabajos de diseño (Aleph, Sintopía…) | `_data/practice.yml` |
+| Las 3 líneas de investigación | `_data/lines.yml` |
+| Tu correo, redes, descripción corta | `_config.yml` |
+| El texto de inicio | `index.html` (arriba, entre `<p>` y `</p>`) |
+| El texto de "About" | `about.html` |
+| Colores y tipografías | `assets/css/site.css` (las primeras líneas) |
+
+## Agregar una obra nueva (5 pasos)
+
+1. **Sube las fotos.** En GitHub entra a `assets/projects/`, toca **Add file → Upload files**. En el nombre escribe primero la carpeta, por ejemplo `mi-obra/`, y arrastra las fotos. Usa JPG de máximo 2000 px de lado (pesan menos y el sitio carga rápido). Nombres sin espacios ni tildes: `mi-obra-1.jpg`.
+2. **Copia la plantilla.** Abre `_projects/_plantilla.md`, copia todo el texto.
+3. **Crea el archivo.** En `_projects/` toca **Add file → Create new file**, llámalo `mi-obra.md` (sin tildes, sin espacios, sin `_` al principio) y pega la plantilla.
+4. **Llena los campos** entre las dos líneas `---`. Las reglas:
+   - Lo que va después de `:` es el valor. Si tiene dos puntos o comillas dentro, ponlo entre comillas: `role: "Team; my role: code"`.
+   - `line:` es `matter`, `algo` o `body`.
+   - `media:` es una lista entre corchetes: `[Installation, Sound, Code]`. Reutiliza los nombres que ya existen para que el filtro no se llene de variantes (Installation, Sound, Code, Electronics, Machine learning, Data visualization, Generative art, Textile, Sculpture, Painting, Photography, Performance, Fieldwork, Materials).
+   - `cover:` y `src:` empiezan con `/assets/projects/...`.
+   - `video:` es solo el código del video de YouTube (lo que va después de `v=`).
+   - Debajo del segundo `---` escribes el texto largo. `## Título` hace un subtítulo; `*cursiva*`, `**negrita**`; una línea que empieza con `>` es una cita grande.
+5. **Commit changes.** Espera 1–2 minutos y recarga el sitio. La obra aparece sola en el índice, en los filtros y en el gráfico de estratos según su año y su línea.
+
+Si algo sale mal, GitHub te manda un correo diciendo "Page build failed" y la línea del error. Casi siempre es un `:` o una comilla sin cerrar.
+
+## Lo que cada obra necesita para el MIT
+
+Cada página tiene espacio para lo que el comité busca. Llénalo para cada obra importante:
+
+- **question**: la pregunta de investigación en una frase.
+- **role**: qué hiciste tú. En obras colectivas, sé específica.
+- **system**: cómo funciona (entrada → proceso → salida).
+- Un texto **Process** con prototipos, fallos y decisiones técnicas.
+- **outputs**: a dónde llegó (paper, exposición, video, charla). Una obra sin salida es solo un proyecto de clase.
+
+## Pendientes que dejé marcados
+
+- Fotos de todas las obras menos Ladrilludo (las de la v1 nunca se subieron al repo).
+- Centinela: qué construiste tú, dataset, modelo, fotos del festival.
+- Materialización de la Disonancia: la pregunta de investigación en una frase.
+- Synthetic Ecosystems: año, equipo y tu rol.
+- Revisa que cada video de YouTube sea el de su obra (los copié de la v1).
+- CV en PDF: súbelo como `assets/cv/paula-ojeda-cv.pdf` y aparece el botón de descarga en About.
+
+## Ver el sitio en tu computador (opcional)
+
+Con Ruby instalado: `bundle install` y luego `bundle exec jekyll serve`, y abre http://localhost:4000/pau_site/
+
+La versión anterior del sitio sigue en `v1/`.

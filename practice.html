@@ -1,0 +1,12 @@
+---
+layout: default
+title: Design practice
+permalink: /practice/
+---
+<section class="band"><div class="wrap">
+  <h1 class="pagetitle">Design practice</h1>
+  <p class="lede">Applied design for organisations: interaction, visual systems, web. Kept apart from the research so each reads clearly, though both come from the same question about who a system is designed for.</p>
+  <div class="practice">{% for p in site.data.practice %}
+    <article><p class="when">{{ p.when }}</p><h2 class="h3">{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h2><p class="role">{{ p.role }}</p><p>{{ p.text }}</p></article>
+  {% endfor %}</div>
+</div></section>

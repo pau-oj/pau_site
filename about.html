@@ -1,0 +1,29 @@
+---
+layout: default
+title: About & CV
+permalink: /about/
+---
+{% assign cv = site.data.cv %}
+<section class="band"><div class="wrap split">
+  <div>
+    <h1 class="pagetitle">About</h1>
+    <blockquote class="big">“I come from a landscape defined by extreme contrast. My family roots are grounded in the Colombian countryside, yet I grew up navigating the chaotic, vibrant friction of the city.”</blockquote>
+  </div>
+  <div class="prose">
+    <p>That dissonance made me a compulsive observer of the invisible codes of society: how we dress, how a woman is taught to occupy less space than a man, how much effort survival takes depending on where you come from.</p>
+    <p>I trained in fine arts, with electronic and time-based media, visual computing and photography. The national strike in Colombia moved my work out of the gallery and into public space, and from representing tensions to building tools that expose them.</p>
+    <p>My method is <em>recursividad</em>: the resourcefulness of the Global South, where innovation is less about the newest tool than about hacking a solution when the supply chain breaks. My research, <em>Materialización de la Disonancia</em>, treats materials, physical and digital, as political actors.</p>
+  </div>
+</div></section>
+
+<section class="band paper"><div class="wrap">
+  <h2>CV</h2>
+  <div class="cvgrid">
+  {% assign sections = "education:Education|publications:Publications and talks|research:Research|exhibitions:Exhibitions|teaching:Teaching and assistantships|awards:Awards and grants|leadership:Leadership|skills:Skills" | split: "|" %}
+  {% for s in sections %}{% assign k = s | split: ":" %}{% assign key = k[0] %}{% assign items = cv[key] %}{% if items %}
+    <div class="cvsec"><h3>{{ k[1] }}</h3><div class="cv">{% for i in items %}<div>{% if i.when %}<span>{{ i.when }}</span>{% endif %}<p><b>{{ i.what }}</b>{% if i.note %}<br><small>{{ i.note }}</small>{% endif %}</p></div>{% endfor %}</div></div>
+  {% endif %}{% endfor %}
+  </div>
+  {% assign pdf = site.static_files | where: "path", "/assets/cv/paula-ojeda-cv.pdf" | first %}
+  {% if pdf %}<p><a class="button" href="{{ '/assets/cv/paula-ojeda-cv.pdf' | relative_url }}">Download CV (PDF)</a></p>{% endif %}
+</div></section>

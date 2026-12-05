@@ -1,0 +1,11 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav aria-label="Main">
+    {% assign u = page.url %}
+    <a href="{{ '/#works' | relative_url }}" {% if page.collection == "projects" %}aria-current="page"{% endif %}>Works</a>
+    <a href="{{ '/lab/' | relative_url }}" {% if u == "/lab/" %}aria-current="page"{% endif %}>Lab</a>
+    <a href="{{ '/practice/' | relative_url }}" {% if u == "/practice/" %}aria-current="page"{% endif %}>Design practice</a>
+    <a href="{{ '/about/' | relative_url }}" {% if u == "/about/" %}aria-current="page"{% endif %}>About &amp; CV</a>
+  </nav>
+</div></header>

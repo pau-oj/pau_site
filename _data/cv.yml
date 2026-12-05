@@ -1,0 +1,75 @@
+# Tu CV. Cada sección es una lista; agrega una línea nueva copiando una existente.
+education:
+  - when: 2025 – now
+    what: M.Des., Universidad de los Andes
+    note: Thesis line Materialización de la Disonancia, with fieldwork in Santander. Defense planned 2028.
+  - when: 2022 – 2025
+    what: B.A. in Art, Universidad de los Andes
+    note: Emphasis in electronic and time-based media. Minors in Visual Computing, Photography and Creative Design.
+
+publications:
+  - when: 2027
+    what: Book chapter on Ladrilludo, in Worlding
+    note: One of three volumes from the Caminar Diálogos Globales residency.
+  - when: Apr 2027
+    what: Panel presentation, AERA Annual Meeting, Toronto
+    note: Worlding book panel, with Trish Osler and Anita Sinner.
+  - when: 2026
+    what: Centinela, Festival de la Imagen, Bogotá
+    note: Research paper in preparation.
+
+research:
+  - when: 2026 – now
+    what: Researcher, Centinela, Creative Computing Lab, Universidad de los Andes
+    note: With artist Paolo Almario (Dyscrimina) and the Ubchihica network, Québec.
+  - when: 2025
+    what: Caminar Diálogos Globales residency
+    note: With Concordia University, University of British Columbia and Helwan University.
+  - when: 2025 – now
+    what: Visual Computing Research Group
+  - when: 2024 – 2025
+    what: Senda Research Group, experimental creative computing
+
+teaching:
+  - when: 2026
+    what: Graduate monitor, Diseño + Bits, Universidad de los Andes
+  - when: 2026
+    what: Teaching assistant, Pensamiento Algorítmico de Diseño, Universidad de los Andes
+  - when: 2026
+    what: Research monitor, communications, Vicerrectoría Académica, Universidad de los Andes
+  - when: 2025
+    what: Workshop facilitator, Magical Animation lab, Cinemateca de Bogotá
+  - when: 2022 – 2025
+    what: Photography lab monitor and teaching assistant, Universidad de los Andes
+
+exhibitions:
+  - when: 2026
+    what: Festival de la Imagen, Bogotá (Centinela)
+  - when: 2025
+    what: Soledad, performative activation of La Soledad Suena
+  - when: 2025
+    what: Experimental Humanities Grant, winners' exhibition
+  - when: 2024
+    what: Ecos, site-specific installation, Volver a los Andes
+  - when: 2024
+    what: 18 Uvas en un Viñal, Interáreas collective exhibition
+  - when: 2022
+    what: Ficciones a Color, Galería Valenzuela Klenner
+
+awards:
+  - when: 2025
+    what: Winner, Mega Challenge "Entornos Futuros de Aprendizaje" (Kassani)
+  - when: 2024
+    what: Experimental Humanities Grant, Universidad de los Andes
+
+leadership:
+  - when: 2024 – 2025
+    what: General Secretary and faculty representative, Consejo Estudiantil Uniandino
+
+skills:
+  - what: Creative technology
+    note: TouchDesigner, Arduino, physical computing, sensors, creative coding (p5.js, Python), HTML/CSS/JS
+  - what: Fabrication
+    note: Circuit design, woodworking, textiles, analog photography and darkroom
+  - what: Languages
+    note: Spanish (native), English (fluent), Mandarin (basic)

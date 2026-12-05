@@ -1,0 +1,22 @@
+# Las tres líneas de investigación. El "id" es lo que pones en cada proyecto (line: matter).
+- id: matter
+  name: Matter as political actor
+  lead: Materialización de la Disonancia.
+  text: >-
+    Fique, leather, clay, thermochromic pigment: materials that reveal or hide
+    structures of power. From Límite to the kaolin fieldwork in Santander.
+  color: ochre
+- id: algo
+  name: Algorithms and power
+  lead: Making systems visible.
+  text: >-
+    Machine learning, sonification, chance and data: who a system sees, who it
+    leaves out, and how to show it.
+  color: paramo
+- id: body
+  name: City, body and presence
+  lead: Space that answers back.
+  text: >-
+    Public space, gender and loneliness, worked through installations where the
+    visitor completes the piece.
+  color: brick
