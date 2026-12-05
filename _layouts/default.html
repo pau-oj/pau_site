@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+{% include head.html %}
+</head>
+<body{% if page.home %} class="home" data-zone="paramo"{% endif %}>
+{% include header.html %}
+<main id="main">
+{{ content }}
+</main>
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

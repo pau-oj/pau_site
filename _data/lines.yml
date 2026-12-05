@@ -1,0 +1,23 @@
+# Tus categorías (los filtros de la página Works). En cada obra pones una o varias:
+#   lines: [tangible, systems]
+# Los campos que terminan en _es son la versión en español.
+- id: tangible
+  name: Tangible Friction
+  name_es: Fricción tangible
+  text: Prototyping resistance in public space.
+  text_es: Prototipar resistencia en el espacio público.
+- id: body
+  name: Body Narratives
+  name_es: Narrativas del cuerpo
+  text: Visual essays on identity and performance.
+  text_es: Ensayos visuales sobre identidad y performance.
+- id: systems
+  name: Living Systems
+  name_es: Sistemas vivos
+  text: Code, biology, and digital ecologies.
+  text_es: Código, biología y ecologías digitales.
+- id: lab
+  name: "[ Lab / Sketches ]"
+  name_es: "[ Laboratorio / Bocetos ]"
+  text: Daily experiments, failures, and code sketches.
+  text_es: Experimentos diarios, fallos y bocetos de código.

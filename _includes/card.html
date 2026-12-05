@@ -1,0 +1,16 @@
+{%- assign w = include.w -%}
+{%- if w.collection == "lab" -%}
+<{% if w.video %}a href="https://www.youtube.com/watch?v={{ w.video }}"{% else %}div{% endif %} class="card lab" data-lines="{{ w.lines | join: ' ' }}">
+  <div class="card-img">{% if w.cover %}<img src="{{ w.cover | relative_url }}" alt="" loading="lazy">{% else %}<span>{...}</span>{% endif %}</div>
+  <div class="card-tags">[ {% include bi.html en=w.tag es=w.tag_es %}{% unless w.tag %}{{ w.year }}{% endunless %} ]</div>
+  <h3>{% include bi.html en=w.title es=w.title_es %}</h3>
+  <p>{% include bi.html en=w.summary es=w.summary_es %}</p>
+</{% if w.video %}a{% else %}div{% endif %}>
+{%- else -%}
+<a class="card" href="{{ w.url | relative_url }}" data-lines="{{ w.lines | join: ' ' }}">
+  <div class="card-img{% unless w.cover and w.cover != "" %} no-img{% endunless %}">{% if w.cover and w.cover != "" %}<img src="{{ w.cover | relative_url }}" alt="{{ w.title | escape }}" loading="lazy">{% else %}<span class="pending">{{ w.year }}</span>{% endif %}</div>
+  <div class="card-tags">[ {% include bi.html en=w.tag es=w.tag_es %} ]</div>
+  <h3>{% include bi.html en=w.title es=w.title_es %}</h3>
+  <p>{% include bi.html en=w.subtitle es=w.subtitle_es %}{% if w.status and w.status != "" %} · <span class="status">{% include bi.html en=w.status es=w.status_es %}</span>{% endif %}</p>
+</a>
+{%- endif -%}

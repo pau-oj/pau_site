@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{% assign all = site.projects | sort: "year" %}
+{% for p in all %}{% if p.url == page.url %}{% assign idx = forloop.index %}{% assign pi = forloop.index0 | minus: 1 %}{% assign prevp = all[pi] %}{% assign nextp = all[forloop.index] %}{% endif %}{% endfor %}
+<a class="back-btn" href="{{ '/works/' | relative_url }}">{% include t.html k="back" %}</a>
+<article class="proj-page">
+<div class="modal-content">
+  <header class="proj-header">
+    <div class="proj-meta-grid">
+      <div><span class="meta-label">{% include t.html k="year" %}</span><span class="meta-value">{{ page.year }} · {{ page.place }}</span></div>
+      <div><span class="meta-label">{% include t.html k="context" %}</span><span class="meta-value">{% if page.context and page.context != "" %}{% include bi.html en=page.context es=page.context_es %}{% else %}{% include bi.html en=page.tag es=page.tag_es %}{% endif %}</span></div>
+      <div><span class="meta-label">{% if page.solo %}{% include t.html k="authorship" %}{% else %}{% include t.html k="my_role" %}{% endif %}</span><span class="meta-value">{% include bi.html en=page.role es=page.role_es %}</span></div>
+    </div>
+    <h1 class="proj-title">{% include bi.html en=page.title es=page.title_es %}</h1>
+    <p class="proj-subtitle">{% if page.question and page.question != "" %}{% include bi.html en=page.question es=page.question_es %}{% else %}{% include bi.html en=page.summary es=page.summary_es %}{% endif %}</p>
+    {% if page.status and page.status != "" %}<span class="proj-status">{% include bi.html en=page.status es=page.status_es %}</span>{% endif %}
+  </header>
+
+  <section class="proj-section proj-grid-text-img">
+    <div class="prose">{% include body.html html=content %}</div>
+    <div>
+      {% if page.cover and page.cover != "" %}<img src="{{ page.cover | relative_url }}" alt="{{ page.title | escape }}">{% endif %}
+      {% if page.video and page.video != "" %}<div class="video-container"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.video }}" title="Video: {{ page.title | escape }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>{% endif %}
+    </div>
+  </section>
+
+  {% if page.system %}
+  <section class="proj-section">
+    <h3>{% include t.html k="how" %}</h3>
+    <div class="tech-specs-grid">{% for s in page.system %}<div class="spec-item"><span class="tech-label">{% include bi.html en=s.label es=s.label_es %}</span><strong>{% include bi.html en=s.title es=s.title_es %}</strong><p>{% include bi.html en=s.note es=s.note_es %}</p></div>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {% if page.gallery %}
+  <section class="proj-section">
+    <h3>{% include t.html k="documentation" %}</h3>
+    <div class="gallery">{% for g in page.gallery %}<figure><img src="{{ g.src | relative_url }}" alt="{{ g.caption | escape }}" loading="lazy"><span class="caption">{% include bi.html en=g.caption es=g.caption_es %}</span></figure>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {% if page.outputs %}
+  <section class="proj-section">
+    <h3>{% include t.html k="went" %}</h3>
+    <ul class="outputs">{% for o in page.outputs %}<li><span>{% include bi.html en=o.when es=o.when_es %}</span><div>{% if o.url and o.url != "" %}<a href="{{ o.url }}">{% include bi.html en=o.what es=o.what_es %}</a>{% else %}{% include bi.html en=o.what es=o.what_es %}{% endif %}</div></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if page.team and page.team != "" %}
+  <section class="proj-section credits-section">
+    <h4>{% include t.html k="team" %}</h4>
+    <p>{% include bi.html en=page.team es=page.team_es %}</p>
+  </section>
+  {% endif %}
+
+  <nav class="pager" aria-label="More works">
+    {% if idx > 1 %}<a href="{{ prevp.url | relative_url }}"><small>{% include t.html k="earlier" %}</small>{% include bi.html en=prevp.title es=prevp.title_es %}</a>{% else %}<span></span>{% endif %}
+    <a href="{{ '/works/' | relative_url }}" class="all">{% include t.html k="nav_works" %}</a>
+    {% if nextp %}<a href="{{ nextp.url | relative_url }}" class="next"><small>{% include t.html k="later" %}</small>{% include bi.html en=nextp.title es=nextp.title_es %}</a>{% else %}<span></span>{% endif %}
+  </nav>
+</div>
+</article>
