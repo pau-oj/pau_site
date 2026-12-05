@@ -3,6 +3,7 @@
 # 1. Copia este archivo y renómbralo con el nombre de la obra, sin espacios
 #    ni tildes, por ejemplo: mi-obra-nueva.md  (NO empiece con _ )
 # 2. Llena los campos. Lo que no sepas, bórralo o déjalo vacío.
+#    Los campos que terminan en _es son el español. Si faltan, se ve el inglés.
 # 3. Sube las fotos a  assets/projects/mi-obra-nueva/
 # Este archivo empieza con _ y por eso no aparece en el sitio.
 # ───────────────────────────────────────────────────────────────────────
@@ -16,30 +17,43 @@ team: ""                # nombres de colaboradores
 place: Bogotá
 context: ""             # curso, residencia, festival, beca
 status: ""              # "In progress", "Paper in progress"... vacío si está terminada
-question: >-
-  La pregunta de investigación de la obra, en una frase.
-summary: >-
-  Una o dos frases que salen en la tarjeta del índice.
+question: "The research question of the work, in one sentence."
+question_es: "La pregunta de investigación de la obra, en una frase."
+summary: "One or two sentences for the card in the index."
+summary_es: "Una o dos frases para la tarjeta del índice."
+role_es: Individual       # el rol en español (si lo dejas vacío, se ve el inglés)
+status_es: ""
+context_es: ""
 cover: /assets/projects/mi-obra-nueva/portada.jpg   # vacío = portada generada
 gallery:
   - src: /assets/projects/mi-obra-nueva/foto-1.jpg
-    caption: Pie de foto.
+    caption: Caption in English.
+    caption_es: Pie de foto en español.
 video: ""               # solo el código del video de YouTube, ej. ulWG0LUPL2g
 system:                 # cómo funciona: entrada, proceso, salida
-  - { label: Input, title: Sensor, note: qué capta }
-  - { label: Process, title: Código, note: qué hace }
-  - { label: Output, title: Sonido, note: qué produce }
+  - { label: Input, title: Sensor, note: what it senses, label_es: Entrada, note_es: qué capta }
+  - { label: Process, title: Code, note: what it does, label_es: Proceso, title_es: Código, note_es: qué hace }
+  - { label: Output, title: Sound, note: what it makes, label_es: Salida, title_es: Sonido, note_es: qué produce }
 outputs:                # a dónde llegó: paper, expo, video, charla
-  - { when: 2026, what: "Exposición en ...", url: "" }
+  - { when: 2026, what: "Exhibition at ...", what_es: "Exposición en ...", url: "" }
 featured: false         # true para que salga marcada en el inicio
 ---
 
-Aquí va el texto largo de la obra, en párrafos normales.
+The long text of the work, in English, in normal paragraphs.
 
 ## Why
 
-Por qué existe esta obra.
+Why this work exists.
 
 ## Process
 
-Cómo la hiciste, qué falló, qué aprendiste.
+How you made it, what failed, what you learned.
+
+<!-- es -->
+
+Aquí va el mismo texto en español. Todo lo que está debajo de la línea
+<!-- es --> se muestra cuando el sitio está en español.
+
+## Por qué
+
+## Proceso

@@ -2,6 +2,18 @@
 {
 const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
 const seed = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 2147483647; return () => (h = h * 16807 % 2147483647) / 2147483647; };
+const lang = () => document.documentElement.getAttribute('data-lang') === 'es' ? 'es' : 'en';
+const onLang = [];
+
+/* 0. Language switch: one page, both languages; the choice is remembered. */
+const lb = document.getElementById('langbtn');
+if (lb) lb.addEventListener('click', () => {
+  const l = lang() === 'es' ? 'en' : 'es', d = document.documentElement;
+  d.setAttribute('data-lang', l); d.lang = l;
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  onLang.forEach(f => f());
+});
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* 1. Generated covers: fique threads, a different weave for each title. Only where there is no photo. */
@@ -22,7 +34,7 @@ for (const box of document.querySelectorAll('.cover[data-seed]')) {
 const grid = document.getElementById('grid');
 if (grid) {
   const cards = [...grid.querySelectorAll('.card')];
-  const count = document.getElementById('count'), empty = document.getElementById('empty');
+  const count = document.getElementById('count'), empty = document.getElementById('empty'), units = document.querySelectorAll('.count .unit');
   let line = new URLSearchParams(location.search).get('line') || 'all', medium = 'all';
   const apply = () => {
     let n = 0;
@@ -30,7 +42,8 @@ if (grid) {
       const ok = (line === 'all' || c.dataset.line === line) && (medium === 'all' || c.dataset.media.split('|').includes(medium));
       c.hidden = !ok; if (ok) n++;
     }
-    count.textContent = n + (n === 1 ? ' work' : ' works');
+    count.textContent = n;
+    units.forEach(u => u.textContent = n === 1 ? u.dataset.one : u.dataset.many);
     empty.hidden = n > 0;
     document.querySelectorAll('#byLine .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.line === line));
     document.querySelectorAll('#byMedium .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.medium === medium));
@@ -45,6 +58,7 @@ const box = document.getElementById('strata');
 if (box) {
   const W = JSON.parse(document.getElementById('works-data').textContent).filter(w => w.y > 0);
   const LINES = JSON.parse(document.getElementById('lines-data').textContent);
+  const TX = JSON.parse(document.getElementById('strata-text').textContent);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   box.appendChild(svg);
   const y0 = 2022, y1 = 2029;
@@ -60,11 +74,11 @@ if (box) {
       const yb = top + i * bandH;
       s += `<rect x="0" y="${yb}" width="${Wd}" height="${bandH}" fill="var(--${l.c})" opacity="${.85 - i * .1}"/>`;
       for (let k = 0; k < 5; k++) { const yy = yb + bandH * (k + .5) / 5; let d = `M0 ${yy}`; for (let xx = 0; xx <= Wd; xx += 24) d += ` L${xx} ${(yy + Math.sin(xx / 90 + k + i) * 2.5).toFixed(1)}`; s += `<path d="${d}" stroke="var(--bg)" stroke-opacity=".25" fill="none"/>`; }
-      if (!small) s += `<text x="${m}" y="${yb + bandH - 10}">${esc(l.name)}</text>`;
+      if (!small) s += `<text x="${m}" y="${yb + bandH - 10}">${esc(l[lang()])}</text>`;
     });
     for (let y = y0; y < y1; y += small ? 2 : 1) s += `<text x="${x(y + .5)}" y="${top - 8}" text-anchor="middle" style="fill:var(--bg);stroke:var(--ink)">${y}</text>`;
     s += `<line x1="${x(y1) - 2}" y1="${top - 24}" x2="${x(y1) - 2}" y2="${H}" stroke="var(--ink)" stroke-dasharray="3 4"/>`;
-    s += `<text x="${x(y1) - 8}" y="${H - 10}" text-anchor="end">MIT, Dec 2028</text>`;
+    s += `<text x="${x(y1) - 8}" y="${H - 10}" text-anchor="end">${esc(TX.mit[lang()])}</text>`;
     const tot = {}, by = {};
     W.forEach(w => tot[w.y] = (tot[w.y] || 0) + 1);
     const gap = Math.min(small ? 11 : 18, (Wd - 2 * m) / (y1 - y0) / 6);
@@ -79,5 +93,6 @@ if (box) {
   };
   const ro = new ResizeObserver(draw);
   ro.observe(box);
+  onLang.push(draw);
 }
 }

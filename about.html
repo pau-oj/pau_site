@@ -6,24 +6,32 @@ permalink: /about/
 {% assign cv = site.data.cv %}
 <section class="band"><div class="wrap split">
   <div>
-    <h1 class="pagetitle">About</h1>
-    <blockquote class="big">“I come from a landscape defined by extreme contrast. My family roots are grounded in the Colombian countryside, yet I grew up navigating the chaotic, vibrant friction of the city.”</blockquote>
+    <h1 class="pagetitle">{% include t.html k="about_title" %}</h1>
+    <blockquote class="big"><span data-l="en">“I come from a landscape defined by extreme contrast. My family roots are grounded in the Colombian countryside, yet I grew up navigating the chaotic, vibrant friction of the city.”</span><span data-l="es">“Vengo de un paisaje definido por el contraste extremo. Mis raíces familiares están en el campo colombiano, pero crecí navegando la fricción caótica y vibrante de la ciudad.”</span></blockquote>
   </div>
   <div class="prose">
-    <p>That dissonance made me a compulsive observer of the invisible codes of society: how we dress, how a woman is taught to occupy less space than a man, how much effort survival takes depending on where you come from.</p>
-    <p>I trained in fine arts, with electronic and time-based media, visual computing and photography. The national strike in Colombia moved my work out of the gallery and into public space, and from representing tensions to building tools that expose them.</p>
-    <p>My method is <em>recursividad</em>: the resourcefulness of the Global South, where innovation is less about the newest tool than about hacking a solution when the supply chain breaks. My research, <em>Materialización de la Disonancia</em>, treats materials, physical and digital, as political actors.</p>
+    <!-- Texto de "Sobre mí": inglés en el primer bloque, español en el segundo. -->
+    <div data-l="en">
+      <p>That dissonance made me a compulsive observer of the invisible codes of society: how we dress, how a woman is taught to occupy less space than a man, how much effort survival takes depending on where you come from.</p>
+      <p>I trained in fine arts, with electronic and time-based media, visual computing and photography. The national strike in Colombia moved my work out of the gallery and into public space, and from representing tensions to building tools that expose them.</p>
+      <p>My method is <em>recursividad</em>: the resourcefulness of the Global South, where innovation is less about the newest tool than about hacking a solution when the supply chain breaks. My research, <em>Materialización de la Disonancia</em>, treats materials, physical and digital, as political actors.</p>
+    </div>
+    <div data-l="es">
+      <p>Esa disonancia me volvió una observadora compulsiva de los códigos invisibles de la sociedad: cómo nos vestimos, cómo a una mujer le enseñan a ocupar menos espacio que a un hombre, cuánto esfuerzo cuesta sobrevivir según de dónde vienes.</p>
+      <p>Me formé en artes plásticas, con énfasis en medios electrónicos y artes temporales, computación visual y fotografía. El Paro Nacional en Colombia sacó mi trabajo de la galería y lo llevó al espacio público: pasé de representar tensiones a construir herramientas que las exponen.</p>
+      <p>Mi método es la <em>recursividad</em>: el ingenio del Sur Global, donde innovar tiene menos que ver con la herramienta más nueva que con hackear una solución cuando se rompe la cadena de suministro. Mi investigación, <em>Materialización de la Disonancia</em>, trata los materiales, físicos y digitales, como actores políticos.</p>
+    </div>
   </div>
 </div></section>
 
 <section class="band paper"><div class="wrap">
-  <h2>CV</h2>
+  <h2>{% include t.html k="cv" %}</h2>
   <div class="cvgrid">
-  {% assign sections = "education:Education|publications:Publications and talks|research:Research|exhibitions:Exhibitions|teaching:Teaching and assistantships|awards:Awards and grants|leadership:Leadership|skills:Skills" | split: "|" %}
-  {% for s in sections %}{% assign k = s | split: ":" %}{% assign key = k[0] %}{% assign items = cv[key] %}{% if items %}
-    <div class="cvsec"><h3>{{ k[1] }}</h3><div class="cv">{% for i in items %}<div>{% if i.when %}<span>{{ i.when }}</span>{% endif %}<p><b>{{ i.what }}</b>{% if i.note %}<br><small>{{ i.note }}</small>{% endif %}</p></div>{% endfor %}</div></div>
+  {% assign sections = "education,publications,research,exhibitions,teaching,awards,leadership,skills" | split: "," %}
+  {% for key in sections %}{% assign items = cv[key] %}{% if items %}{% assign tk = "cv_" | append: key %}
+    <div class="cvsec"><h3>{% include t.html k=tk %}</h3><div class="cv">{% for i in items %}<div>{% if i.when %}<span>{% include bi.html en=i.when es=i.when_es %}</span>{% endif %}<p><b>{% include bi.html en=i.what es=i.what_es %}</b>{% if i.note %}<br><small>{% include bi.html en=i.note es=i.note_es %}</small>{% endif %}</p></div>{% endfor %}</div></div>
   {% endif %}{% endfor %}
   </div>
   {% assign pdf = site.static_files | where: "path", "/assets/cv/paula-ojeda-cv.pdf" | first %}
-  {% if pdf %}<p><a class="button" href="{{ '/assets/cv/paula-ojeda-cv.pdf' | relative_url }}">Download CV (PDF)</a></p>{% endif %}
+  {% if pdf %}<p><a class="button" href="{{ '/assets/cv/paula-ojeda-cv.pdf' | relative_url }}">{% include t.html k="cv_download" %}</a></p>{% endif %}
 </div></section>

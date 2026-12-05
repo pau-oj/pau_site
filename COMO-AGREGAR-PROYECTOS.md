@@ -2,6 +2,17 @@
 
 Todo se puede hacer desde la página de GitHub, sin instalar nada. Cada vez que guardas un cambio (commit) en la rama `main`, GitHub reconstruye el sitio solo, en uno o dos minutos: **https://pau-oj.github.io/pau_site/**
 
+## Dos idiomas, un solo archivo
+
+El sitio tiene un botón **Español / English** arriba a la derecha y recuerda la elección de cada visitante. Se abre en español si el navegador está en español, y en inglés para todos los demás (el comité del MIT). También puedes enlazar directo al español con `?lang=es`, por ejemplo `https://pau-oj.github.io/pau_site/?lang=es`.
+
+No hay que duplicar nada. La regla es siempre la misma:
+
+- **En los campos**, el inglés va en el campo normal y el español en el mismo nombre terminado en `_es`: `summary:` y `summary_es:`, `role:` y `role_es:`, `caption:` y `caption_es:`.
+- **En el texto largo**, escribe primero en inglés, luego una línea que diga exactamente `<!-- es -->` y debajo el español.
+- **Si falta el español**, se muestra el inglés. Puedes publicar una obra solo en inglés y traducirla después.
+- Los textos fijos del sitio (menú, botones, títulos) están en `_data/i18n.yml`. Si agregas un medio nuevo al filtro, agrega su traducción en `media_names` de ese archivo.
+
 ## El mapa del sitio
 
 | Quieres cambiar… | Archivo |
@@ -12,8 +23,8 @@ Todo se puede hacer desde la página de GitHub, sin instalar nada. Cada vez que 
 | Trabajos de diseño (Aleph, Sintopía…) | `_data/practice.yml` |
 | Las 3 líneas de investigación | `_data/lines.yml` |
 | Tu correo, redes, descripción corta | `_config.yml` |
-| El texto de inicio | `index.html` (arriba, entre `<p>` y `</p>`) |
-| El texto de "About" | `about.html` |
+| El texto de inicio y los textos fijos | `_data/i18n.yml` (`hero_intro`, `hero_where`…) |
+| El texto de "Sobre mí" | `about.html` (bloque `data-l="en"` y bloque `data-l="es"`) |
 | Colores y tipografías | `assets/css/site.css` (las primeras líneas) |
 
 ## Agregar una obra nueva (5 pasos)
@@ -27,7 +38,7 @@ Todo se puede hacer desde la página de GitHub, sin instalar nada. Cada vez que 
    - `media:` es una lista entre corchetes: `[Installation, Sound, Code]`. Reutiliza los nombres que ya existen para que el filtro no se llene de variantes (Installation, Sound, Code, Electronics, Machine learning, Data visualization, Generative art, Textile, Sculpture, Painting, Photography, Performance, Fieldwork, Materials).
    - `cover:` y `src:` empiezan con `/assets/projects/...`.
    - `video:` es solo el código del video de YouTube (lo que va después de `v=`).
-   - Debajo del segundo `---` escribes el texto largo. `## Título` hace un subtítulo; `*cursiva*`, `**negrita**`; una línea que empieza con `>` es una cita grande.
+   - Debajo del segundo `---` escribes el texto largo en inglés, luego `<!-- es -->` y el español. `## Título` hace un subtítulo; `*cursiva*`, `**negrita**`; una línea que empieza con `>` es una cita grande.
 5. **Commit changes.** Espera 1–2 minutos y recarga el sitio. La obra aparece sola en el índice, en los filtros y en el gráfico de estratos según su año y su línea.
 
 Si algo sale mal, GitHub te manda un correo diciendo "Page build failed" y la línea del error. Casi siempre es un `:` o una comilla sin cerrar.

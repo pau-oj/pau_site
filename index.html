@@ -2,45 +2,47 @@
 layout: default
 title: Paula Ojeda
 ---
-{% assign works = site.projects | sort: "year" | reverse %}
+{% assign works = site.projects | sort: "year" | reverse %}{% assign T = site.data.i18n %}
 <section class="band"><div class="wrap hero">
-  <h1>Materializing <em>dissonance</em></h1>
+  <h1>{% include t.html k="hero_title" %}</h1>
   <div class="intro">
-    <p>I am a Colombian artist, designer and researcher. I build installations, objects and systems that treat materials, physical and digital, as political actors: clay that carries extractive conflict, a brick that listens to the street, an algorithm made to show who it leaves out.</p>
-    <p class="where">From the countryside of Santander to the friction of Bogotá. M.Des. candidate at Universidad de los Andes and visual &amp; interaction designer at Aleph.</p>
+    <p>{% include t.html k="hero_intro" %}</p>
+    <p class="where">{% include t.html k="hero_where" %}</p>
   </div>
-  <div class="fig" id="strata" role="img" aria-label="Works placed by year across three research lines, from 2022 to 2028"></div>
-  <div class="legend">{% for l in site.data.lines %}<span><i style="background:var(--{{ l.color }})"></i>{{ l.name }}</span>{% endfor %}<span>Each core is a work. Select one to open it.</span></div>
+  <div class="fig" id="strata" role="img" aria-label="{{ T.strata_label.en }}"></div>
+  <div class="legend">{% for l in site.data.lines %}<span><i style="background:var(--{{ l.color }})"></i>{% include bi.html en=l.name es=l.name_es %}</span>{% endfor %}<span>{% include t.html k="strata_hint" %}</span></div>
 </div></section>
 
 <section class="band" id="lines"><div class="wrap">
-  <h2>Three lines, one question</h2>
-  <p class="lede">How do materials, physical and digital, carry power, and how can an interface make that weight felt?</p>
-  <div class="lines">{% for l in site.data.lines %}<div class="line" style="--c:var(--{{ l.color }})"><h3>{{ l.name }}</h3><p><b>{{ l.lead }}</b> {{ l.text }}</p></div>{% endfor %}</div>
+  <h2>{% include t.html k="lines_title" %}</h2>
+  <p class="lede">{% include t.html k="lines_question" %}</p>
+  <div class="lines">{% for l in site.data.lines %}<div class="line" style="--c:var(--{{ l.color }})"><h3>{% include bi.html en=l.name es=l.name_es %}</h3><p><b>{% include bi.html en=l.lead es=l.lead_es %}</b> {% include bi.html en=l.text es=l.text_es %}</p></div>{% endfor %}</div>
 </div></section>
 
 <section class="band rule-top" id="works"><div class="wrap">
-  <h2>Works</h2>
-  <div class="filters" id="byLine" aria-label="Filter by research line">
-    <button class="chip" data-line="all" aria-pressed="true">All lines</button>
-    {% for l in site.data.lines %}<button class="chip" data-line="{{ l.id }}" aria-pressed="false">{{ l.name }}</button>{% endfor %}
+  <h2>{% include t.html k="works_title" %}</h2>
+  <div class="filters" id="byLine" aria-label="{{ T.filter_line.en }}">
+    <button class="chip" data-line="all" aria-pressed="true">{% include t.html k="all_lines" %}</button>
+    {% for l in site.data.lines %}<button class="chip" data-line="{{ l.id }}" aria-pressed="false">{% include bi.html en=l.name es=l.name_es %}</button>{% endfor %}
   </div>
   {% assign media = "" | split: "" %}{% for w in works %}{% assign media = media | concat: w.media %}{% endfor %}{% assign media = media | uniq | sort %}
-  <div class="filters" id="byMedium" aria-label="Filter by medium">
-    <button class="chip" data-medium="all" aria-pressed="true">Any medium</button>
-    {% for m in media %}<button class="chip" data-medium="{{ m }}" aria-pressed="false">{{ m }}</button>{% endfor %}
+  <div class="filters" id="byMedium" aria-label="{{ T.filter_medium.en }}">
+    <button class="chip" data-medium="all" aria-pressed="true">{% include t.html k="any_medium" %}</button>
+    {% for m in media %}<button class="chip" data-medium="{{ m }}" aria-pressed="false">{% include media.html m=m %}</button>{% endfor %}
   </div>
-  <p class="count" id="count" aria-live="polite">{{ works.size }} works</p>
+  <p class="count" aria-live="polite"><span id="count">{{ works.size }}</span> <span data-l="en" data-one="{{ T.work_one.en }}" data-many="{{ T.work_many.en }}" class="unit">{{ T.work_many.en }}</span><span data-l="es" data-one="{{ T.work_one.es }}" data-many="{{ T.work_many.es }}" class="unit">{{ T.work_many.es }}</span></p>
   <div class="grid" id="grid">{% for w in works %}{% include card.html w=w %}{% endfor %}</div>
-  <p class="empty" id="empty" hidden>No work matches both filters yet.</p>
+  <p class="empty" id="empty" hidden>{% include t.html k="no_match" %}</p>
 </div></section>
 
 <section class="band paper"><div class="wrap split">
-  <blockquote>“I refuse to choose between the ancestral and the technological.”<footer>From my personal statement</footer></blockquote>
+  <blockquote>{% include t.html k="home_quote" %}<footer>{% include t.html k="from_statement" %}</footer></blockquote>
   <div>
-    <p>I also keep a <a href="{{ '/lab/' | relative_url }}">lab notebook</a> of sketches, tests and failures, and a separate page for my <a href="{{ '/practice/' | relative_url }}">design practice</a> with organisations. My CV, publications and talks are in <a href="{{ '/about/' | relative_url }}">About</a>.</p>
+    {% assign lab = '/lab/' | relative_url %}{% assign pr = '/practice/' | relative_url %}{% assign ab = '/about/' | relative_url %}
+    <p><span data-l="en">{{ T.home_more.en | replace: "LAB", lab | replace: "PRACTICE", pr | replace: "ABOUT", ab }}</span><span data-l="es">{{ T.home_more.es | replace: "LAB", lab | replace: "PRACTICE", pr | replace: "ABOUT", ab }}</span></p>
   </div>
 </div></section>
 
 <script id="works-data" type="application/json">[{% for w in works %}{"t":{{ w.title | jsonify }},"y":{{ w.year | default: 0 }},"l":{{ w.line | jsonify }},"u":{{ w.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
-<script id="lines-data" type="application/json">[{% for l in site.data.lines %}{"id":{{ l.id | jsonify }},"name":{{ l.name | jsonify }},"c":{{ l.color | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script id="lines-data" type="application/json">[{% for l in site.data.lines %}{"id":{{ l.id | jsonify }},"en":{{ l.name | jsonify }},"es":{{ l.name_es | default: l.name | jsonify }},"c":{{ l.color | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script id="strata-text" type="application/json">{"mit":{"en":{{ T.strata_mit.en | jsonify }},"es":{{ T.strata_mit.es | jsonify }}}}</script>

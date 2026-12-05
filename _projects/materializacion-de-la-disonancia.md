@@ -5,15 +5,19 @@ line: matter
 media: [Fieldwork, Materials]
 solo: true
 role: Solo, master's thesis
+role_es: "Individual, tesis de maestría"
 place: Páramo de Almorzadero and Cachirí, Santander
 context: M.Des. thesis, Universidad de los Andes
+context_es: "Tesis de la Maestría en Diseño, Universidad de los Andes"
 status: In progress
+status_es: "En curso"
 # PENDIENTE: escribe aquí tu pregunta de investigación en una sola frase.
 question: ""
 summary: >-
   Kaolin from Páramo de Almorzadero, Santander, and the extractive conflict it carries.
+summary_es: "Caolín del páramo de Almorzadero, Santander, y el conflicto extractivo que carga."
 outputs:
-  - { when: 2028, what: "Master's thesis defense, Universidad de los Andes" }
+  - { when: 2028, what: "Master's thesis defense, Universidad de los Andes", what_es: "Defensa de la tesis de maestría, Universidad de los Andes" }
 featured: true
 ---
 
@@ -24,3 +28,13 @@ The work joins fieldwork with rural communities, biomaterial experiments and int
 ## Fieldwork
 
 Clay samples were collected in May and August 2026. More visits are planned through 2027.
+
+<!-- es -->
+
+Los materiales, físicos y digitales, son actores políticos: revelan u ocultan estructuras de poder. Esta investigación sigue una arcilla amarilla (caolinita) de una zona de alteración hidrotermal en el páramo de Almorzadero, cerca de Cachirí, Santander, una geología ligada a los conflictos extractivos de Santurbán.
+
+El trabajo une el trabajo de campo con comunidades rurales, experimentos con biomateriales y tecnología interactiva. Pocos estudios conectan la interacción humano-computador con materiales propios de un territorio del Sur Global que cargan una historia política extractiva. Ese vacío es el proyecto.
+
+## Trabajo de campo
+
+Las muestras de arcilla se recogieron en mayo y agosto de 2026. Hay más visitas planeadas durante 2027.

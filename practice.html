@@ -4,9 +4,9 @@ title: Design practice
 permalink: /practice/
 ---
 <section class="band"><div class="wrap">
-  <h1 class="pagetitle">Design practice</h1>
-  <p class="lede">Applied design for organisations: interaction, visual systems, web. Kept apart from the research so each reads clearly, though both come from the same question about who a system is designed for.</p>
+  <h1 class="pagetitle">{% include t.html k="practice_title" %}</h1>
+  <p class="lede">{% include t.html k="practice_intro" %}</p>
   <div class="practice">{% for p in site.data.practice %}
-    <article><p class="when">{{ p.when }}</p><h2 class="h3">{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h2><p class="role">{{ p.role }}</p><p>{{ p.text }}</p></article>
+    <article><p class="when">{% include bi.html en=p.when es=p.when_es %}</p><h2 class="h3">{% if p.url %}<a href="{{ p.url }}">{% include bi.html en=p.name es=p.name_es %}</a>{% else %}{% include bi.html en=p.name es=p.name_es %}{% endif %}</h2><p class="role">{% include bi.html en=p.role es=p.role_es %}</p><p>{% include bi.html en=p.text es=p.text_es %}</p></article>
   {% endfor %}</div>
 </div></section>

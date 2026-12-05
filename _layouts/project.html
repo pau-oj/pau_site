@@ -6,19 +6,19 @@ layout: default
 {% for p in all %}{% if p.url == page.url %}{% assign idx = forloop.index %}{% assign pi = forloop.index0 | minus: 1 %}{% assign prevp = all[pi] %}{% assign nextp = all[forloop.index] %}{% endif %}{% endfor %}
 <article class="proj" style="--c:var(--{{ L.color }})">
 <section class="band"><div class="wrap">
-  <p class="mono specline">Sample {% if idx < 10 %}0{% endif %}{{ idx }} · {{ page.place }} · {{ page.year }}</p>
+  <p class="mono specline">{% include t.html k="sample" %} {% if idx < 10 %}0{% endif %}{{ idx }} · {{ page.place }} · {{ page.year }}</p>
   <div class="phead">
     <div>
-      <h1>{{ page.title }}</h1>
-      {% if page.status and page.status != "" %}<p class="status">{{ page.status }}</p>{% endif %}
-      {% if page.question and page.question != "" %}<p class="q">{{ page.question }}</p>{% else %}<p class="q">{{ page.summary }}</p>{% endif %}
+      <h1>{% include bi.html en=page.title es=page.title_es %}</h1>
+      {% if page.status and page.status != "" %}<p class="status">{% include bi.html en=page.status es=page.status_es %}</p>{% endif %}
+      {% if page.question and page.question != "" %}<p class="q">{% include bi.html en=page.question es=page.question_es %}</p>{% else %}<p class="q">{% include bi.html en=page.summary es=page.summary_es %}</p>{% endif %}
     </div>
     <dl class="spec">
-      <dt>Line</dt><dd><a href="{{ '/' | relative_url }}?line={{ page.line }}#works">{{ L.name }}</a></dd>
-      <dt>Media</dt><dd>{{ page.media | join: ", " }}</dd>
-      <dt>{% if page.solo %}Authorship{% else %}My role{% endif %}</dt><dd>{{ page.role }}</dd>
-      {% if page.team and page.team != "" %}<dt>Team</dt><dd>{{ page.team }}</dd>{% endif %}
-      {% if page.context and page.context != "" %}<dt>Context</dt><dd>{{ page.context }}</dd>{% endif %}
+      <dt>{% include t.html k="line" %}</dt><dd><a href="{{ '/' | relative_url }}?line={{ page.line }}#works">{% include bi.html en=L.name es=L.name_es %}</a></dd>
+      <dt>{% include t.html k="media" %}</dt><dd>{% for m in page.media %}{% include media.html m=m %}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+      <dt>{% if page.solo %}{% include t.html k="authorship" %}{% else %}{% include t.html k="my_role" %}{% endif %}</dt><dd>{% include bi.html en=page.role es=page.role_es %}</dd>
+      {% if page.team and page.team != "" %}<dt>{% include t.html k="team" %}</dt><dd>{% include bi.html en=page.team es=page.team_es %}</dd>{% endif %}
+      {% if page.context and page.context != "" %}<dt>{% include t.html k="context" %}</dt><dd>{% include bi.html en=page.context es=page.context_es %}</dd>{% endif %}
     </dl>
   </div>
 </div></section>
@@ -27,7 +27,7 @@ layout: default
 <section class="band gal-band"><div class="wrap">
   <div class="gal">
   {% if page.gallery %}{% for g in page.gallery %}
-    <figure><img src="{{ g.src | relative_url }}" alt="{{ g.caption | escape }}" loading="lazy"><figcaption>{{ g.caption }}</figcaption></figure>
+    <figure><img src="{{ g.src | relative_url }}" alt="{{ g.caption | escape }}" loading="lazy"><figcaption>{% include bi.html en=g.caption es=g.caption_es %}</figcaption></figure>
   {% endfor %}{% elsif page.cover != "" %}
     <figure><img src="{{ page.cover | relative_url }}" alt=""></figure>
   {% endif %}
@@ -38,25 +38,25 @@ layout: default
 {% endif %}
 
 <section class="band"><div class="wrap cols">
-  <div class="prose">{{ content }}</div>
+  <div class="prose">{% include body.html html=content %}</div>
   <div>
     {% if page.system %}
-    <h2 class="h3">How it works</h2>
-    <div class="sys">{% for s in page.system %}<div><small>{{ s.label }}</small><b>{{ s.title }}</b><small>{{ s.note }}</small></div>{% endfor %}</div>
+    <h2 class="h3">{% include t.html k="how" %}</h2>
+    <div class="sys">{% for s in page.system %}<div><small>{% include bi.html en=s.label es=s.label_es %}</small><b>{% include bi.html en=s.title es=s.title_es %}</b><small>{% include bi.html en=s.note es=s.note_es %}</small></div>{% endfor %}</div>
     {% endif %}
     {% if page.video and page.video != "" %}
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.video }}" title="Video: {{ page.title | escape }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     {% endif %}
     {% if page.outputs %}
-    <h2 class="h3">Where it went</h2>
-    <ul class="outputs">{% for o in page.outputs %}<li><span>{{ o.when }}</span><div>{% if o.url and o.url != "" %}<a href="{{ o.url }}">{{ o.what }}</a>{% else %}{{ o.what }}{% endif %}</div></li>{% endfor %}</ul>
+    <h2 class="h3">{% include t.html k="went" %}</h2>
+    <ul class="outputs">{% for o in page.outputs %}<li><span>{% include bi.html en=o.when es=o.when_es %}</span><div>{% if o.url and o.url != "" %}<a href="{{ o.url }}">{% include bi.html en=o.what es=o.what_es %}</a>{% else %}{% include bi.html en=o.what es=o.what_es %}{% endif %}</div></li>{% endfor %}</ul>
     {% endif %}
   </div>
 </div></section>
 
 <nav class="band pager" aria-label="More works"><div class="wrap">
-  {% if idx > 1 %}<a href="{{ prevp.url | relative_url }}"><small>Earlier</small>{{ prevp.title }}</a>{% else %}<span></span>{% endif %}
-  <a href="{{ '/#works' | relative_url }}" class="all">All works</a>
-  {% if nextp %}<a href="{{ nextp.url | relative_url }}" class="next"><small>Later</small>{{ nextp.title }}</a>{% else %}<span></span>{% endif %}
+  {% if idx > 1 %}<a href="{{ prevp.url | relative_url }}"><small>{% include t.html k="earlier" %}</small>{% include bi.html en=prevp.title es=prevp.title_es %}</a>{% else %}<span></span>{% endif %}
+  <a href="{{ '/#works' | relative_url }}" class="all">{% include t.html k="all_works" %}</a>
+  {% if nextp %}<a href="{{ nextp.url | relative_url }}" class="next"><small>{% include t.html k="later" %}</small>{% include bi.html en=nextp.title es=nextp.title_es %}</a>{% else %}<span></span>{% endif %}
 </div></nav>
 </article>

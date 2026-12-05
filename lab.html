@@ -5,13 +5,13 @@ permalink: /lab/
 ---
 {% assign notes = site.lab | sort: "year" | reverse %}
 <section class="band"><div class="wrap">
-  <h1 class="pagetitle">Lab</h1>
-  <p class="lede">Sketches, tests and failures: the process behind the works, dated like a notebook. Smaller than a work, but where most of the learning happens.</p>
+  <h1 class="pagetitle">{% include t.html k="lab_title" %}</h1>
+  <p class="lede">{% include t.html k="lab_intro" %}</p>
   <div class="grid">{% for w in notes %}
     {% assign L = site.data.lines | where: "id", w.line | first %}
     <div class="card" style="--c:var(--{{ L.color | default: 'ink' }})">
       <div class="cover" data-seed="{{ w.title | escape }}">{% if w.video %}<div class="video flush"><iframe src="https://www.youtube-nocookie.com/embed/{{ w.video }}" title="Video: {{ w.title | escape }}" loading="lazy" allowfullscreen></iframe></div>{% elsif w.cover %}<img src="{{ w.cover | relative_url }}" alt="" loading="lazy">{% endif %}</div>
-      <div class="label"><h3>{{ w.title }}</h3><div class="kv"><span>Year</span><b>{{ w.year }}</b></div><div>{{ w.summary }}</div>{{ w.content }}<div>{% for m in w.media %}<span class="tag">{{ m }}</span>{% endfor %}</div></div>
+      <div class="label"><h3>{% include bi.html en=w.title es=w.title_es %}</h3><div class="kv"><span>{% include t.html k="year" %}</span><b>{{ w.year }}</b></div><div>{% include bi.html en=w.summary es=w.summary_es %}</div>{% include body.html html=w.content %}<div>{% for m in w.media %}<span class="tag">{% include media.html m=m %}</span>{% endfor %}</div></div>
     </div>{% endfor %}
   </div>
 </div></section>
