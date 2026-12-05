@@ -1,48 +1,41 @@
 ---
 layout: default
 title: Paula Ojeda
+home: true
 ---
-{% assign works = site.projects | sort: "year" | reverse %}{% assign T = site.data.i18n %}
-<section class="band"><div class="wrap hero">
-  <h1>{% include t.html k="hero_title" %}</h1>
-  <div class="intro">
-    <p>{% include t.html k="hero_intro" %}</p>
-    <p class="where">{% include t.html k="hero_where" %}</p>
-  </div>
-  <div class="fig" id="strata" role="img" aria-label="{{ T.strata_label.en }}"></div>
-  <div class="legend">{% for l in site.data.lines %}<span><i style="background:var(--{{ l.color }})"></i>{% include bi.html en=l.name es=l.name_es %}</span>{% endfor %}<span>{% include t.html k="strata_hint" %}</span></div>
-</div></section>
+{% assign T = site.data.i18n %}
+<div class="altimeter" aria-hidden="true">
+  <div class="data-row">ZONE: <span id="zone-val">PÁRAMO</span></div>
+  <div class="data-row">ALT: <span id="alt-val">3200</span> M</div>
+</div>
 
-<section class="band" id="lines"><div class="wrap">
-  <h2>{% include t.html k="lines_title" %}</h2>
-  <p class="lede">{% include t.html k="lines_question" %}</p>
-  <div class="lines">{% for l in site.data.lines %}<div class="line" style="--c:var(--{{ l.color }})"><h3>{% include bi.html en=l.name es=l.name_es %}</h3><p><b>{% include bi.html en=l.lead es=l.lead_es %}</b> {% include bi.html en=l.text es=l.text_es %}</p></div>{% endfor %}</div>
-</div></section>
-
-<section class="band rule-top" id="works"><div class="wrap">
-  <h2>{% include t.html k="works_title" %}</h2>
-  <div class="filters" id="byLine" aria-label="{{ T.filter_line.en }}">
-    <button class="chip" data-line="all" aria-pressed="true">{% include t.html k="all_lines" %}</button>
-    {% for l in site.data.lines %}<button class="chip" data-line="{{ l.id }}" aria-pressed="false">{% include bi.html en=l.name es=l.name_es %}</button>{% endfor %}
+<section class="hero-section">
+  <div class="hero-left">
+    <h1 class="hero-title">{% include t.html k="hero_title" %}</h1>
+    <div class="hero-subtitle">{% include t.html k="hero_sub" %}</div>
   </div>
-  {% assign media = "" | split: "" %}{% for w in works %}{% assign media = media | concat: w.media %}{% endfor %}{% assign media = media | uniq | sort %}
-  <div class="filters" id="byMedium" aria-label="{{ T.filter_medium.en }}">
-    <button class="chip" data-medium="all" aria-pressed="true">{% include t.html k="any_medium" %}</button>
-    {% for m in media %}<button class="chip" data-medium="{{ m }}" aria-pressed="false">{% include media.html m=m %}</button>{% endfor %}
-  </div>
-  <p class="count" aria-live="polite"><span id="count">{{ works.size }}</span> <span data-l="en" data-one="{{ T.work_one.en }}" data-many="{{ T.work_many.en }}" class="unit">{{ T.work_many.en }}</span><span data-l="es" data-one="{{ T.work_one.es }}" data-many="{{ T.work_many.es }}" class="unit">{{ T.work_many.es }}</span></p>
-  <div class="grid" id="grid">{% for w in works %}{% include card.html w=w %}{% endfor %}</div>
-  <p class="empty" id="empty" hidden>{% include t.html k="no_match" %}</p>
-</div></section>
+  <a class="scroll-indicator" href="#c1"><span>{% include t.html k="explore" %}</span><div aria-hidden="true">↓</div></a>
+</section>
 
-<section class="band paper"><div class="wrap split">
-  <blockquote>{% include t.html k="home_quote" %}<footer>{% include t.html k="from_statement" %}</footer></blockquote>
-  <div>
-    {% assign lab = '/lab/' | relative_url %}{% assign pr = '/practice/' | relative_url %}{% assign ab = '/about/' | relative_url %}
-    <p><span data-l="en">{{ T.home_more.en | replace: "LAB", lab | replace: "PRACTICE", pr | replace: "ABOUT", ab }}</span><span data-l="es">{{ T.home_more.es | replace: "LAB", lab | replace: "PRACTICE", pr | replace: "ABOUT", ab }}</span></p>
+{% assign stops = "c1:materializacion-de-la-disonancia|c2:ladrilludo|c3:limite" | split: "|" %}
+{% for s in stops %}{% assign kv = s | split: ":" %}{% assign c = kv[0] %}
+<section class="concept-section" id="{{ c }}" data-zone="{% cycle 'paramo','bogota','magdalena' %}">
+  <h2 class="research-statement">{% assign tk = c | append: "_title" %}{% include t.html k=tk %}</h2>
+  <div class="concept-details">
+    {% assign nk = c | append: "_num" %}{% assign hk = c | append: "_head" %}{% assign xk = c | append: "_text" %}{% assign lk = c | append: "_link" %}
+    <div class="num">{% include t.html k=nk %}</div>
+    <div>
+      <p><strong>{% include t.html k=hk %}</strong></p>
+      <p>{% include t.html k=xk %}</p>
+      <p><a href="{{ '/works/' | append: kv[1] | append: '/' | relative_url }}">{% include t.html k=lk %}</a></p>
+    </div>
   </div>
-</div></section>
+</section>
+{% endfor %}
 
-<script id="works-data" type="application/json">[{% for w in works %}{"t":{{ w.title | jsonify }},"y":{{ w.year | default: 0 }},"l":{{ w.line | jsonify }},"u":{{ w.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
-<script id="lines-data" type="application/json">[{% for l in site.data.lines %}{"id":{{ l.id | jsonify }},"en":{{ l.name | jsonify }},"es":{{ l.name_es | default: l.name | jsonify }},"c":{{ l.color | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
-<script id="strata-text" type="application/json">{"mit":{"en":{{ T.strata_mit.en | jsonify }},"es":{{ T.strata_mit.es | jsonify }}}}</script>
+<section class="selected" data-zone="magdalena">
+  <h2 class="works-title">{% include t.html k="selected" %}</h2>
+  {% assign featured = site.projects | where: "featured", true | sort: "year" | reverse %}
+  <div class="grid">{% for w in featured limit: 6 %}{% include card.html w=w %}{% endfor %}</div>
+  <a class="see-all" href="{{ '/works/' | relative_url }}">{% include t.html k="see_all" %} →</a>
+</section>

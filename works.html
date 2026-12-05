@@ -1,0 +1,23 @@
+---
+layout: default
+title: Works
+permalink: /works/
+---
+{% assign works = site.projects | sort: "year" | reverse %}{% assign lab = site.lab | sort: "year" | reverse %}{% assign T = site.data.i18n %}
+<div class="page-wrap">
+  <div class="works-header">
+    <h1 class="works-title">{% include t.html k="works_title" %}</h1>
+    <div class="filter-container">
+      <div class="filter-menu" id="filters">
+        <button class="filter-btn active" data-f="all" data-en="{{ T.all_desc.en }}" data-es="{{ T.all_desc.es }}">{% include t.html k="all_works" %}</button>
+        {% for l in site.data.lines %}<button class="filter-btn" data-f="{{ l.id }}" data-en="{{ l.name | upcase | remove: '[ ' | remove: ' ]' }}: {{ l.text }}" data-es="{{ l.name_es | default: l.name | upcase | remove: '[ ' | remove: ' ]' }}: {{ l.text_es | default: l.text }}">{% include bi.html en=l.name es=l.name_es %}</button>{% endfor %}
+      </div>
+      <div class="filter-description" aria-live="polite">[ <span id="desc-text"><span data-l="en">{{ T.all_desc.en }}</span><span data-l="es">{{ T.all_desc.es }}</span></span> ]</div>
+    </div>
+  </div>
+  <div class="grid" id="grid">
+    {% for w in works %}{% include card.html w=w %}{% endfor %}
+    {% for w in lab %}{% include card.html w=w %}{% endfor %}
+  </div>
+  <p class="empty" id="empty" hidden>{% include t.html k="no_match" %}</p>
+</div>

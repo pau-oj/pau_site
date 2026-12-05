@@ -25,6 +25,6 @@
   when: 2026
   role: Design and code
   role_es: Diseño y código
-  text: A field archive where every work is a sample with its label. Jekyll, hand-written CSS and SVG.
-  text_es: Un archivo de campo donde cada obra es una muestra con su etiqueta. Jekyll, CSS y SVG escritos a mano.
+  text: A bilingual portfolio that walks the transect from páramo to city to river. Jekyll, hand-written CSS and JavaScript.
+  text_es: Un portafolio bilingüe que recorre el transecto del páramo a la ciudad y al río. Jekyll, CSS y JavaScript escritos a mano.
   url: https://github.com/pau-oj/pau_site

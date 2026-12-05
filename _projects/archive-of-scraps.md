@@ -2,7 +2,11 @@
 title: Archive of Scraps
 title_es: "Retazos"
 year: 2022
-line: matter
+lines: [tangible]
+tag: "Urban archaeology"
+tag_es: "Arqueología urbana"
+subtitle: "A 16-meter monument to urban waste"
+subtitle_es: "Un monumento de 16 metros al desecho urbano"
 media: [Textile, Installation]
 solo: true
 role: Solo

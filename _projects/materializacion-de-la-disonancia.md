@@ -1,7 +1,11 @@
 ---
 title: Materialización de la Disonancia
 year: 2026
-line: matter
+lines: [tangible]
+tag: "Material fieldwork"
+tag_es: "Trabajo de campo material"
+subtitle: "Kaolin, páramo and extraction in Santander"
+subtitle_es: "Caolín, páramo y extracción en Santander"
 media: [Fieldwork, Materials]
 solo: true
 role: Solo, master's thesis

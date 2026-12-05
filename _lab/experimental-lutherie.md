@@ -2,7 +2,7 @@
 title: Experimental lutherie
 title_es: "Lutería experimental"
 year: 2024
-line: body
+lines: [lab]
 media: [Sound, Fabrication]
 summary: Custom instruments that translate a digital composition back into analog vibration.
 video: 2ByDn_RO3VQ

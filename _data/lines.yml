@@ -1,37 +1,23 @@
-# Las tres líneas de investigación. El "id" es lo que pones en cada proyecto (line: matter).
+# Tus categorías (los filtros de la página Works). En cada obra pones una o varias:
+#   lines: [tangible, systems]
 # Los campos que terminan en _es son la versión en español.
-- id: matter
-  name: Matter as political actor
-  name_es: La materia como actor político
-  lead: Materialización de la Disonancia.
-  text: >-
-    Fique, leather, clay, thermochromic pigment: materials that reveal or hide
-    structures of power. From Límite to the kaolin fieldwork in Santander.
-  text_es: >-
-    Fique, cuero, arcilla, pigmento termocromático: materiales que revelan u
-    ocultan estructuras de poder. De Límite al trabajo de campo con caolín en Santander.
-  color: ochre
-- id: algo
-  name: Algorithms and power
-  name_es: Algoritmos y poder
-  lead: Making systems visible.
-  lead_es: Hacer visibles los sistemas.
-  text: >-
-    Machine learning, sonification, chance and data: who a system sees, who it
-    leaves out, and how to show it.
-  text_es: >-
-    Aprendizaje automático, sonificación, azar y datos: a quién ve un sistema, a
-    quién deja por fuera y cómo mostrarlo.
-  color: paramo
+- id: tangible
+  name: Tangible Friction
+  name_es: Fricción tangible
+  text: Prototyping resistance in public space.
+  text_es: Prototipar resistencia en el espacio público.
 - id: body
-  name: City, body and presence
-  name_es: Ciudad, cuerpo y presencia
-  lead: Space that answers back.
-  lead_es: Espacios que responden.
-  text: >-
-    Public space, gender and loneliness, worked through installations where the
-    visitor completes the piece.
-  text_es: >-
-    Espacio público, género y soledad, trabajados en instalaciones donde quien
-    visita completa la obra.
-  color: brick
+  name: Body Narratives
+  name_es: Narrativas del cuerpo
+  text: Visual essays on identity and performance.
+  text_es: Ensayos visuales sobre identidad y performance.
+- id: systems
+  name: Living Systems
+  name_es: Sistemas vivos
+  text: Code, biology, and digital ecologies.
+  text_es: Código, biología y ecologías digitales.
+- id: lab
+  name: "[ Lab / Sketches ]"
+  name_es: "[ Laboratorio / Bocetos ]"
+  text: Daily experiments, failures, and code sketches.
+  text_es: Experimentos diarios, fallos y bocetos de código.

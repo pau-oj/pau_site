@@ -9,7 +9,11 @@
 # ───────────────────────────────────────────────────────────────────────
 title: Nombre de la obra
 year: 2026
-line: matter            # matter | algo | body  (ver _data/lines.yml)
+lines: [tangible]      # una o varias: tangible, body, systems (ver _data/lines.yml)
+tag: "Public inquiry"    # la etiqueta corta [ EN CORCHETES ] de la tarjeta
+tag_es: "Indagación pública"
+subtitle: "One short line under the title"
+subtitle_es: "Una línea corta bajo el título"
 media: [Installation, Sound]   # medios, en inglés y con mayúscula
 solo: true              # true si es individual, false si es colectiva
 role: Solo              # o "Team; my role: electronics and code"

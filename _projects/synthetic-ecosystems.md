@@ -2,7 +2,11 @@
 title: Synthetic Ecosystems
 title_es: "Ecosistemas sintéticos"
 year: 2024
-line: body
+lines: [systems]
+tag: "Bio-mimicry"
+tag_es: "Biomímesis"
+subtitle: "Teaching code to behave like nature"
+subtitle_es: "Enseñarle al código a comportarse como la naturaleza"
 media: [Electronics, Sound, Installation]
 solo: false
 role: Team

@@ -2,7 +2,11 @@
 title: Endangered Flowers
 title_es: "Flores en vía de extinción"
 year: 2026
-line: algo
+lines: [systems]
+tag: "Generative painting"
+tag_es: "Pintura generativa"
+subtitle: "Painting with the colour data of disappearing flowers"
+subtitle_es: "Pintar con los datos de color de flores que desaparecen"
 media: [Generative art, Data visualization, Painting]
 solo: true
 role: Solo

@@ -2,7 +2,11 @@
 title: Doll House
 title_es: "Casa de Muñecas"
 year: 2024
-line: body
+lines: [body]
+tag: "Tactile narrative"
+tag_es: "Narrativa táctil"
+subtitle: "A pop-up photographic archive of gender roles"
+subtitle_es: "Un archivo fotográfico pop-up de los roles de género"
 media: [Photography, Sculpture]
 solo: true
 role: Solo

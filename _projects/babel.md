@@ -1,7 +1,11 @@
 ---
 title: BABEL
 year: 2025
-line: algo
+lines: [systems]
+tag: "Data sonification"
+tag_es: "Sonificación de datos"
+subtitle: "Transcoding human messages into cosmic binary"
+subtitle_es: "Transcodificar mensajes humanos en binario cósmico"
 media: [Code, Sound, Data visualization, Performance]
 solo: false
 role: "Team; my role: technical direction and code for visuals and sound"

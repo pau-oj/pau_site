@@ -1,7 +1,11 @@
 ---
 title: La Soledad Suena
 year: 2025
-line: body
+lines: [systems, body]
+tag: "Immersive data"
+tag_es: "Datos inmersivos"
+subtitle: "Translating silence into sound"
+subtitle_es: "Traducir el silencio en sonido"
 media: [Installation, Sound, Code]
 solo: false
 role: "Team; my role: visual programming in TouchDesigner, hardware setup, sound design"

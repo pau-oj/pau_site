@@ -1,7 +1,11 @@
 ---
 title: Ladrilludo
 year: 2025
-line: body
+lines: [tangible]
+tag: "Public inquiry"
+tag_es: "Indagación pública"
+subtitle: "Walking-with a brick in Bogotá"
+subtitle_es: "Caminar con un ladrillo por Bogotá"
 media: [Performance, Sound, Electronics]
 solo: false
 role: "Team; my role: interaction design and hardware prototyping"

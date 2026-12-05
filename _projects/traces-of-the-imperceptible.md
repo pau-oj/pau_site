@@ -2,7 +2,11 @@
 title: Traces of the Imperceptible
 title_es: "Trazos de lo Imperceptible"
 year: 2024
-line: body
+lines: [systems, tangible]
+tag: "Architectural system"
+tag_es: "Sistema arquitectónico"
+subtitle: "1.5 km of textile memory in a staircase"
+subtitle_es: "1,5 km de memoria textil en una escalera"
 media: [Installation, Sound, Code, Textile]
 solo: false
 role: "Team; my role: sound programming and interaction lead"

@@ -1,7 +1,11 @@
 ---
 title: Huésped Errante
 year: 2024
-line: matter
+lines: [body, systems]
+tag: "Bio-interaction"
+tag_es: "Biointeracción"
+subtitle: "Circuits mimicking biological decay"
+subtitle_es: "Circuitos que imitan la descomposición biológica"
 media: [Electronics, Sculpture, Code, Materials]
 solo: false
 role: "Team; my role: electronics design, prototyping and code"

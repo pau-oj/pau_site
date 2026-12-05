@@ -11,7 +11,7 @@ No hay que duplicar nada. La regla es siempre la misma:
 - **En los campos**, el inglés va en el campo normal y el español en el mismo nombre terminado en `_es`: `summary:` y `summary_es:`, `role:` y `role_es:`, `caption:` y `caption_es:`.
 - **En el texto largo**, escribe primero en inglés, luego una línea que diga exactamente `<!-- es -->` y debajo el español.
 - **Si falta el español**, se muestra el inglés. Puedes publicar una obra solo en inglés y traducirla después.
-- Los textos fijos del sitio (menú, botones, títulos) están en `_data/i18n.yml`. Si agregas un medio nuevo al filtro, agrega su traducción en `media_names` de ese archivo.
+- Los textos fijos del sitio (menú, botones, títulos) están en `_data/i18n.yml`.
 
 ## El mapa del sitio
 
@@ -20,10 +20,10 @@ No hay que duplicar nada. La regla es siempre la misma:
 | Una obra (texto, fotos, rol, video) | `_projects/nombre-de-la-obra.md` |
 | Una nota del Lab | `_lab/nombre.md` |
 | Tu CV, publicaciones, charlas, exposiciones | `_data/cv.yml` |
-| Trabajos de diseño (Aleph, Sintopía…) | `_data/practice.yml` |
-| Las 3 líneas de investigación | `_data/lines.yml` |
+| Trabajos de diseño (Aleph, Sintopía…), salen en About | `_data/practice.yml` |
+| Las categorías del filtro de Works (Tangible Friction, Body Narratives, Living Systems, Lab) | `_data/lines.yml` |
 | Tu correo, redes, descripción corta | `_config.yml` |
-| El texto de inicio y los textos fijos | `_data/i18n.yml` (`hero_intro`, `hero_where`…) |
+| El texto de inicio (título y las 3 secciones del transecto) y los textos fijos | `_data/i18n.yml` (`hero_title`, `hero_sub`, `c1_text`, `c2_text`, `c3_text`…) |
 | El texto de "Sobre mí" | `about.html` (bloque `data-l="en"` y bloque `data-l="es"`) |
 | Colores y tipografías | `assets/css/site.css` (las primeras líneas) |
 
@@ -34,14 +34,20 @@ No hay que duplicar nada. La regla es siempre la misma:
 3. **Crea el archivo.** En `_projects/` toca **Add file → Create new file**, llámalo `mi-obra.md` (sin tildes, sin espacios, sin `_` al principio) y pega la plantilla.
 4. **Llena los campos** entre las dos líneas `---`. Las reglas:
    - Lo que va después de `:` es el valor. Si tiene dos puntos o comillas dentro, ponlo entre comillas: `role: "Team; my role: code"`.
-   - `line:` es `matter`, `algo` o `body`.
-   - `media:` es una lista entre corchetes: `[Installation, Sound, Code]`. Reutiliza los nombres que ya existen para que el filtro no se llene de variantes (Installation, Sound, Code, Electronics, Machine learning, Data visualization, Generative art, Textile, Sculpture, Painting, Photography, Performance, Fieldwork, Materials).
+   - `lines:` son las categorías del filtro, entre corchetes; puede tener varias: `[tangible]`, `[body, systems]`. Opciones: `tangible` (Tangible Friction), `body` (Body Narratives), `systems` (Living Systems).
+   - `tag:` y `tag_es:` es la etiqueta corta en naranja de la tarjeta, por ejemplo `Sound installation` / `Instalación sonora`.
+   - `subtitle:` y `subtitle_es:` es la línea debajo del título en la tarjeta.
+   - `featured: true` la muestra en "Selected Works" de la página de inicio (máximo 6).
    - `cover:` y `src:` empiezan con `/assets/projects/...`.
    - `video:` es solo el código del video de YouTube (lo que va después de `v=`).
    - Debajo del segundo `---` escribes el texto largo en inglés, luego `<!-- es -->` y el español. `## Título` hace un subtítulo; `*cursiva*`, `**negrita**`; una línea que empieza con `>` es una cita grande.
-5. **Commit changes.** Espera 1–2 minutos y recarga el sitio. La obra aparece sola en el índice, en los filtros y en el gráfico de estratos según su año y su línea.
+5. **Commit changes.** Espera 1–2 minutos y recarga el sitio. La obra aparece sola en Works, ordenada por año y dentro de sus categorías del filtro.
 
 Si algo sale mal, GitHub te manda un correo diciendo "Page build failed" y la línea del error. Casi siempre es un `:` o una comilla sin cerrar.
+
+## Agregar un boceto al Lab
+
+Crea un archivo en `_lab/` copiando uno de los que ya están. Lleva `lines: [lab]`, título, año y, si tiene, `video:` de YouTube. Sale en Works como tarjeta punteada con `{...}`.
 
 ## Lo que cada obra necesita para el MIT
 

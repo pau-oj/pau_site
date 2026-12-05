@@ -1,7 +1,11 @@
 ---
 title: Límite
 year: 2025
-line: matter
+lines: [tangible, systems]
+tag: "Sound installation"
+tag_es: "Instalación sonora"
+subtitle: "Ten idiophones that wear down until collapse"
+subtitle_es: "Diez idiófonos que se desgastan hasta colapsar"
 media: [Installation, Sound, Electronics, Textile]
 solo: true
 role: Solo, undergraduate thesis

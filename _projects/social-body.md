@@ -2,7 +2,11 @@
 title: Social Body
 title_es: "Persona Social"
 year: 2025
-line: algo
+lines: [body, systems]
+tag: "Algorithmic performance"
+tag_es: "Performance algorítmico"
+subtitle: "Simulating digital chaos through analog chance"
+subtitle_es: "Simular el caos digital con azar análogo"
 media: [Performance, Painting]
 solo: false
 role: "Team of six; co-creation and performance"

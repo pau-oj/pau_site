@@ -1,7 +1,11 @@
 ---
 title: Centinela
 year: 2026
-line: algo
+lines: [systems]
+tag: "Algorithmic audit"
+tag_es: "Auditoría algorítmica"
+subtitle: "Making algorithmic discrimination visible"
+subtitle_es: "Hacer visible la discriminación algorítmica"
 media: [Machine learning, Installation, Code]
 solo: false
 role: "Collective; my role: researcher"

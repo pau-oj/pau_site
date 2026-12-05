@@ -3,12 +3,11 @@
 <head>
 {% include head.html %}
 </head>
-<body>
+<body{% if page.home %} class="home" data-zone="paramo"{% endif %}>
 {% include header.html %}
 <main id="main">
 {{ content }}
 </main>
-{% include footer.html %}
 <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
 </body>
 </html>
